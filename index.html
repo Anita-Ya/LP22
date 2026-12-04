@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EarCare — 100% Ayurvedic Ear Care</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --color-primary: #3E2723;
+      --color-primary-soft: rgba(62, 39, 35, 0.8);
+      --color-primary-muted: rgba(62, 39, 35, 0.14);
+      --color-accent: #558B2F;
+      --color-accent-hover: #467326;
+      --color-accent-soft: rgba(85, 139, 47, 0.12);
+      --color-bg: #F7F2E8;
+      --color-bg-tinted: #EFE8D8;
+      --color-surface: #FCF9F2;
+      --max-width: 450px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-bg);
+      color: var(--color-primary);
+      font-family: "Noto Sans Devanagari", "Poppins", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Mobile-first 450px container */
+    .lp-shell {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      background-color: var(--color-bg);
+      min-height: 100vh;
+      padding-bottom: 76px;
+      border-left: 1px solid var(--color-primary-muted);
+      border-right: 1px solid var(--color-primary-muted);
+    }
+
+    /* Hero Banner */
+    .hero {
+      padding: 0 0 22px;
+      text-align: center;
+    }
+
+    .hero-banner-wrap {
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .hero-cta-wrap {
+      padding: 16px 16px 0;
+    }
+
+    .hero-hook {
+      margin: 0 0 18px;
+      font-size: 22px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      text-decoration: none;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: inherit;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(85, 139, 47, 0.25);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .mt-16 {
+      margin-top: 16px;
+    }
+
+    /* Generic Sections */
+    .section {
+      padding: 24px 16px;
+    }
+
+    .section-tinted {
+      background-color: var(--color-bg-tinted);
+      border-top: 1px solid var(--color-primary-muted);
+      border-bottom: 1px solid var(--color-primary-muted);
+    }
+
+    .section-title,
+    .how-works-header {
+      margin: 0 0 18px;
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+      text-align: center;
+      font-size: 24px;
+      line-height: 1.35;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.2px;
+    }
+
+    .section-desc {
+      margin: 0 0 20px;
+      font-size: 21px;
+      line-height: 1.55;
+      color: var(--color-primary-soft);
+    }
+
+    /* Symptom Cards (2x2 Photo + Quote Box) */
+    .symptom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 10px;
+      margin-bottom: 16px;
+    }
+
+    .symptom-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .symptom-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--color-primary-muted);
+      background-color: var(--color-surface);
+    }
+
+    .symptom-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .symptom-img-wrap img.crop-center {
+      transform: scale(1.42);
+      transform-origin: center 50%;
+    }
+
+    .symptom-quote {
+      position: relative;
+      width: 94%;
+      margin-top: 8px;
+      background-color: var(--color-surface);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(62, 39, 35, 0.12);
+    }
+
+    .symptom-quote p {
+      margin: 0;
+      font-size: 17.5px;
+      line-height: 1.38;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    .quote-mark {
+      position: absolute;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--color-accent);
+      background-color: var(--color-surface);
+      padding: 0 3px;
+    }
+
+    .quote-open {
+      top: -10px;
+      left: 8px;
+    }
+
+    .quote-close {
+      bottom: -11px;
+      right: 8px;
+    }
+
+    .alert-line {
+      margin: 10px 0 0;
+      font-size: 24px;
+      line-height: 1.45;
+      font-weight: 700;
+      text-align: center;
+      color: var(--color-primary);
+    }
+
+    .alert-line strong {
+      color: var(--color-accent);
+    }
+
+    /* Product Split Showcase Card */
+    .product-split-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 430px;
+      border-radius: 18px;
+      border: 2px solid var(--color-accent);
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(62, 39, 35, 0.14);
+    }
+
+    .split-bg-left {
+      background-color: var(--color-surface);
+    }
+
+    .split-bg-right {
+      position: relative;
+      background-color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+
+    .split-watermark {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      color: var(--color-bg);
+      opacity: 0.16;
+      user-select: none;
+    }
+
+    .split-product-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      pointer-events: none;
+    }
+
+    .split-product-img {
+      width: auto;
+      height: 90%;
+      max-width: 85%;
+      max-height: 370px;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 20px rgba(62, 39, 35, 0.38));
+    }
+
+    /* Trust Pills */
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-pills span {
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent);
+      border: 1px solid rgba(85, 139, 47, 0.28);
+      font-size: 17.5px;
+      font-weight: 700;
+      padding: 10px 17px;
+      border-radius: 999px;
+    }
+
+    /* How Its Works Visual Card */
+    .how-works-card {
+      display: grid;
+      grid-template-columns: 46% 54%;
+      min-height: 440px;
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-primary-muted);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(62, 39, 35, 0.08);
+    }
+
+    .how-works-left {
+      position: relative;
+      background-color: var(--color-primary);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 8px 6px 8px 8px;
+      border-right: 4px solid var(--color-accent);
+      border-top-right-radius: 110px;
+      border-bottom-right-radius: 110px;
+      overflow: hidden;
+    }
+
+    .how-works-product {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .how-works-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 10px 16px 12px;
+    }
+
+    .how-works-list {
+      display: grid;
+      gap: 20px;
+    }
+
+    .hw-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hw-icon {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+      border: 2px solid var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hw-text {
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    /* Detailed Benefits Alternating Pills */
+    .benefit-pills-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .benefit-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-primary-muted);
+      border-radius: 999px;
+      padding: 8px 8px 8px 18px;
+      box-shadow: 0 4px 12px rgba(62, 39, 35, 0.07);
+    }
+
+    .benefit-pill-row.reverse {
+      padding: 8px 18px 8px 8px;
+    }
+
+    .benefit-pill-text {
+      margin: 0;
+      flex: 1;
+      font-size: 18px;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+
+    .benefit-pill-img {
+      flex-shrink: 0;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 2.5px solid var(--color-primary);
+      overflow: hidden;
+      background-color: var(--color-bg);
+    }
+
+    .benefit-pill-img img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Proof Timeline */
+    .proof-timeline {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-primary-muted);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .proof-img-wrap {
+      flex-shrink: 0;
+      width: 148px;
+      height: 148px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid var(--color-accent);
+      background-color: var(--color-bg);
+    }
+
+    .proof-img-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .proof-body {
+      flex: 1;
+    }
+
+    .proof-badge {
+      display: inline-block;
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      font-size: 16.5px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .proof-item p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--color-primary);
+    }
+
+    /* Reviews */
+    .reviews-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-card {
+      margin: 0;
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-primary-muted);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .review-avatar {
+      flex-shrink: 0;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--color-accent);
+    }
+
+    .review-author {
+      display: block;
+      font-size: 20px;
+      color: var(--color-primary);
+      margin-bottom: 2px;
+    }
+
+    .review-stars {
+      color: #F5A623;
+      font-size: 20px;
+      letter-spacing: 1px;
+    }
+
+    .review-card p {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--color-primary);
+    }
+
+    /* Order Section */
+    .order-section {
+      background-color: var(--color-surface);
+      border-top: 2px solid var(--color-accent);
+      border-bottom: 1px solid var(--color-primary-muted);
+    }
+
+    .order-product-wrap {
+      width: 210px;
+      max-width: 65%;
+      margin: 0 auto 18px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--color-accent);
+      box-shadow: 0 6px 14px rgba(62, 39, 35, 0.14);
+    }
+
+    .order-product-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .cod-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 18.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--color-primary);
+    }
+
+    .form-group input {
+      width: 100%;
+      background-color: var(--color-bg);
+      color: var(--color-primary);
+      border: 1.5px solid rgba(62, 39, 35, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 15px 14px;
+      font-size: 19.5px;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+    }
+
+    .form-error {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+      background-color: var(--color-bg-tinted);
+      border-left: 3px solid var(--color-primary);
+      padding: 8px 10px;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .form-error.visible {
+      display: block;
+    }
+
+    .cod-assurance {
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-primary-soft);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .faq-item {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-primary-muted);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 16px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-chevron {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-accent);
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 14px 16px;
+      font-size: 17.5px;
+      line-height: 1.55;
+      color: var(--color-primary-soft);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-answer p {
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+      text-align: center;
+      padding: 20px 16px;
+    }
+
+    .footer-disclaimer {
+      margin: 0 0 10px;
+      font-size: 10px;
+      line-height: 1.45;
+      opacity: 0.35;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      font-size: 10px;
+      margin-bottom: 8px;
+      opacity: 0.42;
+    }
+
+    .footer-links a,
+    .footer-link-btn {
+      color: var(--color-bg);
+      text-decoration: underline;
+      opacity: 0.9;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .footer-link-btn:hover {
+      opacity: 1;
+    }
+
+    .footer-copy {
+      margin: 0;
+      font-size: 10px;
+      opacity: 0.35;
+    }
+
+    /* Policy Modal */
+    .policy-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .policy-modal[hidden] {
+      display: none;
+    }
+
+    .policy-backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(62, 39, 35, 0.58);
+    }
+
+    .policy-dialog {
+      position: relative;
+      width: 100%;
+      max-width: 416px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background-color: var(--color-surface);
+      color: var(--color-primary);
+      border: 2px solid var(--color-accent);
+      border-radius: 18px;
+      padding: 20px 18px;
+      box-shadow: 0 18px 40px rgba(62, 39, 35, 0.35);
+      z-index: 1;
+    }
+
+    .policy-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--color-primary-muted);
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .policy-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 36px;
+      margin-bottom: 8px;
+    }
+
+    .policy-icon {
+      font-size: 20px;
+    }
+
+    .policy-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .policy-badge {
+      display: inline-block;
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent);
+      border: 1px solid rgba(85, 139, 47, 0.25);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .policy-body p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--color-primary);
+    }
+
+    .policy-list {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+    }
+
+    .policy-list li {
+      position: relative;
+      padding: 8px 0 8px 18px;
+      border-bottom: 1px solid var(--color-primary-muted);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--color-primary);
+    }
+
+    .policy-list li:last-child {
+      border-bottom: none;
+    }
+
+    .policy-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 15px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+    }
+
+    .policy-callout {
+      background-color: var(--color-accent-soft);
+      border-left: 3.5px solid var(--color-accent);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--color-primary);
+      margin: 10px 0;
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--max-width);
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-top: 2px solid var(--color-accent);
+      z-index: 30;
+    }
+
+    .sticky-price {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sticky-product-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--color-accent);
+    }
+
+    .sticky-price strong {
+      font-size: 15px;
+    }
+
+    .sticky-btn {
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+    }
+
+    .sticky-btn:hover {
+      background-color: var(--color-accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="lp-shell">
+    <!-- Hero Banner (User Provided) -->
+    <section class="hero">
+      <div class="hero-banner-wrap">
+        <img
+          src="images/banner.png"
+          alt="सुनने में दिक्कत या कानों में सीटी की आवाज़?"
+          class="hero-banner-img"
+        />
+      </div>
+
+      <div class="hero-cta-wrap">
+        <p class="hero-hook">
+          अब आयुर्वेदिक उपचार से इसे जड़ से खत्म करें और अपनी सुनने की शक्ति वापस पाएं!
+        </p>
+      </div>
+    </section>
+
+    <!-- Symptoms Section -->
+    <section class="section section-tinted">
+      <h2 class="section-title">क्या आपको भी ये परेशानियाँ हो रही हैं?</h2>
+
+      <div class="symptom-grid">
+        <div class="symptom-card">
+          <div class="symptom-img-wrap">
+            <img src="images/2.3.png" alt="भीड़ में सुनने में मुश्किल?" />
+          </div>
+          <div class="symptom-quote">
+            <span class="quote-mark quote-open" aria-hidden="true">“</span>
+            <p>भीड़ में सुनने में मुश्किल?</p>
+            <span class="quote-mark quote-close" aria-hidden="true">”</span>
+          </div>
+        </div>
+
+        <div class="symptom-card">
+          <div class="symptom-img-wrap">
+            <img src="images/2.1.jpg" alt="कान से पानी या मवाद निकलना?" />
+          </div>
+          <div class="symptom-quote">
+            <span class="quote-mark quote-open" aria-hidden="true">“</span>
+            <p>कान से पानी या मवाद निकलना?</p>
+            <span class="quote-mark quote-close" aria-hidden="true">”</span>
+          </div>
+        </div>
+
+        <div class="symptom-card">
+          <div class="symptom-img-wrap">
+            <img src="images/2.2.jpg" alt="कानों में हर वक़्त खुजली या दर्द रहे?" />
+          </div>
+          <div class="symptom-quote">
+            <span class="quote-mark quote-open" aria-hidden="true">“</span>
+            <p>कानों में हर वक़्त खुजली या दर्द रहे?</p>
+            <span class="quote-mark quote-close" aria-hidden="true">”</span>
+          </div>
+        </div>
+
+        <div class="symptom-card">
+          <div class="symptom-img-wrap">
+            <img src="images/2.4.jpg" alt="कानों में सीटी या भारीपन बना रहे?" class="crop-center" />
+          </div>
+          <div class="symptom-quote">
+            <span class="quote-mark quote-open" aria-hidden="true">“</span>
+            <p>कानों में सीटी या भारीपन बना रहे?</p>
+            <span class="quote-mark quote-close" aria-hidden="true">”</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="alert-line">
+        अगर <strong>“हां”</strong> तो यह खतरे की घंटी है! लेकिन घबराने की जरूरत नहीं है…
+      </p>
+    </section>
+
+    <!-- Ayurvedic Solution Section -->
+    <section class="section">
+      <h2 class="section-title">आयुर्वेदिक उपचार से सुनने की शक्ति को नेचुरली वापस लाएं!</h2>
+      <p class="section-desc">
+        यह कोई केमिकल वाला treatment नहीं, बल्कि प्राकृतिक हर्बल फार्मूला है, जो भीतर से आपके कान की नसों को पोषण देता है और सुनने की क्षमता को बहाल करता है!
+      </p>
+
+      <div class="product-split-card">
+        <div class="split-bg-left"></div>
+        <div class="split-bg-right">
+          <span class="split-watermark" aria-hidden="true">EAR CARE</span>
+        </div>
+        <div class="split-product-wrap">
+          <img
+            src="images/product-cutout.png"
+            alt="EarCare Natural Ear Care"
+            class="split-product-img"
+          />
+        </div>
+      </div>
+
+      <div class="trust-pills">
+        <span>✓ आयुर्वेदिक</span>
+        <span>✓ 0% केमिकल</span>
+        <span>✓ बिना सर्जरी</span>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-tinted how-works-section">
+      <div class="how-works-header">How its Works-</div>
+
+      <div class="how-works-card">
+        <div class="how-works-left">
+          <img
+            src="images/product.jpeg"
+            alt="EarCare Natural Ear Care Product"
+            class="how-works-product"
+          />
+        </div>
+
+        <div class="how-works-right">
+          <div class="how-works-list">
+            <div class="hw-item">
+              <span class="hw-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
+                  <path d="M9.5 12h5M12 9.5v5" />
+                </svg>
+              </span>
+              <span class="hw-text">कानों की नसों को मजबूत करे</span>
+            </div>
+
+            <div class="hw-item">
+              <span class="hw-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" stroke-dasharray="3 2" />
+                  <path d="M12 7.5c-2 2.4-3 4.1-3 5.5a3 3 0 006 0c0-1.4-1-3.1-3-5.5z" />
+                </svg>
+              </span>
+              <span class="hw-text">ब्लड सर्कुलेशन बढ़ाए</span>
+            </div>
+
+            <div class="hw-item">
+              <span class="hw-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 10a3 3 0 016 0c0 1.8-1.5 2.5-1.5 4.2a1.8 1.8 0 01-3.5.5" />
+                  <path d="M5 9v6M3 11v2M19 9v6M21 11v2" />
+                </svg>
+              </span>
+              <span class="hw-text">सुनने की शक्ति को दोबारा बढ़ाए</span>
+            </div>
+
+            <div class="hw-item">
+              <span class="hw-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8a6 6 0 00-12 0c0 4.5-2 6-2 6h16s-2-1.5-2-6" />
+                  <path d="M10.5 18a1.5 1.5 0 003 0" />
+                  <path d="M4 4l16 16" />
+                </svg>
+              </span>
+              <span class="hw-text">सिटी बजने की समस्या को खत्म करे</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detailed Benefits Alternating Pills -->
+      <div class="benefit-pills-list">
+        <div class="benefit-pill-row">
+          <p class="benefit-pill-text">
+            अंदरूनी सूजन और इन्फेक्शन को कम करता है - जिससे कान दर्द और जलन से राहत मिलती है।
+          </p>
+          <div class="benefit-pill-img">
+            <img src="images/3.1.png" alt="अंदरूनी सूजन और इन्फेक्शन को कम करता है" />
+          </div>
+        </div>
+
+        <div class="benefit-pill-row reverse">
+          <div class="benefit-pill-img">
+            <img src="images/3.2.png" alt="कानों की नसों को पोषण देकर उन्हें मजबूत करता है" />
+          </div>
+          <p class="benefit-pill-text">
+            कानों की नसों को पोषण देकर उन्हें मजबूत करता है - जिससे लंबे समय तक सुनने की क्षमता बनी रहती है।
+          </p>
+        </div>
+
+        <div class="benefit-pill-row">
+          <p class="benefit-pill-text">
+            कानों के भारीपन और जकड़न को दूर करता है - जिससे कानों का बंद महसूस होना खत्म होता है।
+          </p>
+          <div class="benefit-pill-img">
+            <img src="images/3.3.png" alt="कानों के भारीपन और जकड़न को दूर करता है" />
+          </div>
+        </div>
+
+        <div class="benefit-pill-row reverse">
+          <div class="benefit-pill-img">
+            <img src="images/3.4.png" alt="कानों में जमा गंदगी और वैक्स को नेचुरल तरीके से हटाता है" />
+          </div>
+          <p class="benefit-pill-text">
+            कानों में जमा गंदगी और वैक्स को नेचुरल तरीके से हटाता है - जिससे सुनने में बाधा नहीं आती।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof / Timeline Section -->
+    <section class="section">
+      <h2 class="section-title">"बस कुछ हफ्तों में फर्क देखें – हमारा प्रूफ!"</h2>
+      <div class="proof-timeline">
+        <div class="proof-item">
+          <div class="proof-img-wrap">
+            <img src="images/proof-1.jpg" alt="7-10 दिन में शुरुआती आराम" />
+          </div>
+          <div class="proof-body">
+            <span class="proof-badge">7–10 दिन</span>
+            <p>कान के भारीपन, खुजली और सीटी जैसी आवाज़ में शुरुआती आराम महसूस होने लगता है।</p>
+          </div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-img-wrap">
+            <img src="images/proof-2.jpg" alt="15-20 दिन में स्पष्ट सुनाई" />
+          </div>
+          <div class="proof-body">
+            <span class="proof-badge">15–20 दिन</span>
+            <p>कान की नसों को पोषण मिलने से बातचीत और धीमी आवाज़ें स्पष्ट सुनाई देने लगती हैं।</p>
+          </div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-img-wrap">
+            <img src="images/proof-3.jpg" alt="30-45 दिन में जबरदस्त सुधार" />
+          </div>
+          <div class="proof-body">
+            <span class="proof-badge">30–45 दिन</span>
+            <p>सुनने की क्षमता में जबरदस्त सुधार और रोज़मर्रा के जीवन में पूरा आत्मविश्वास।</p>
+          </div>
+        </div>
+      </div>
+      <a href="#order-form" class="btn-primary">Order Now →</a>
+    </section>
+
+    <!-- Happy Customers -->
+    <section class="section section-tinted">
+      <h2 class="section-title">Our Happy Customers</h2>
+      <div class="reviews-stack">
+        <blockquote class="review-card">
+          <div class="review-header">
+            <img src="images/r1.avif" alt="रमेश शर्मा" class="review-avatar" />
+            <div>
+              <strong class="review-author">रमेश शर्मा, जयपुर</strong>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p>
+            "मुझे पिछले 2 साल से कान में सीटी बजने और कम सुनाई देने की समस्या थी। नियमित इस्तेमाल से 2 हफ्ते में ही बहुत फर्क महसूस हुआ।"
+          </p>
+        </blockquote>
+        <blockquote class="review-card">
+          <div class="review-header">
+            <img src="images/r2.avif" alt="सुनील वर्मा" class="review-avatar" />
+            <div>
+              <strong class="review-author">सुनील वर्मा, लखनऊ</strong>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p>
+            "बिना किसी साइड इफेक्ट के इतना अच्छा आयुर्वेदिक रिजल्ट मिलेगा सोचा नहीं था। अब फोन पर बात करना बहुत आसान हो गया है।"
+          </p>
+        </blockquote>
+        <blockquote class="review-card">
+          <div class="review-header">
+            <img src="images/r3.avif" alt="रश्मि पटेल" class="review-avatar" />
+            <div>
+              <strong class="review-author">रश्मि पटेल, अहमदाबाद</strong>
+              <div class="review-stars">★★★★★</div>
+            </div>
+          </div>
+          <p>
+            "मेरे पिताजी के लिए ऑर्डर किया था। कैश ऑन डिलीवरी से समय पर मिला और उन्हें सुनने में काफी आराम है।"
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Order Form -->
+    <section class="section order-section" id="order-form">
+      <h2 class="section-title">आज ही खरीदें EarCare और अपनी कान की समस्या को दूर करें!</h2>
+
+      <div class="order-product-wrap">
+        <img
+          src="images/product.jpeg"
+          alt="EarCare Natural Ear Care"
+          class="order-product-img"
+        />
+      </div>
+
+      <form id="orderForm" class="cod-form" autocomplete="off" novalidate>
+        <div class="form-group">
+          <label for="name">Name:</label>
+          <input
+            type="text"
+            id="name"
+            name="cust_fn"
+            placeholder="Enter your name"
+            autocomplete="off"
+            data-lpignore="true"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number:</label>
+          <input
+            type="tel"
+            id="phone"
+            name="cust_mob"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder="Enter your phone number"
+            autocomplete="off"
+            data-lpignore="true"
+            required
+          />
+        </div>
+
+        <div class="form-error" id="formError" role="alert" aria-live="polite"></div>
+
+        <button type="submit" id="submitBtn" class="btn-primary btn-submit">
+          🛒 Order Now
+        </button>
+
+        <div class="cod-assurance">
+          <span>🔒 100% Safe &amp; Private</span> • <span>🚚 Cash on Delivery Available</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+      <h2 class="section-title">अक्सर पूछे जाने वाले सवाल (FAQ)</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-question" aria-expanded="true">
+            <span>कितने दिनों में असर दिखना शुरू होता है?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>ज्यादातर लोग सिर्फ 7-10 दिनों में बदलाव महसूस करने लगते हैं और 30-45 दिनों में सुनने की क्षमता में जबरदस्त सुधार होता है!</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>क्या इसका कोई साइड इफेक्ट है?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>100% आयुर्वेदिक और प्राकृतिक फार्मूला है, इसमें कोई केमिकल या स्टेरॉयड नहीं है, जिससे कोई साइड इफेक्ट नहीं होता!</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>इसे कौन-कौन इस्तेमाल कर सकता है?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>हां, 18 से 80 साल तक कोई भी इसे ले सकता है! यह हर उम्र के लोगों के लिए पूरी तरह सुरक्षित और असरदार है।</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" aria-expanded="false">
+            <span>क्या यह बिना सर्जरी काम करता है?</span>
+            <span class="faq-chevron">+</span>
+          </button>
+          <div class="faq-answer">
+            <p>हां! कई विशेषज्ञों ने इसे एक सुरक्षित और असरदार समाधान बताया है, जो बिना सर्जरी के सुनने की शक्ति सुधारने में मदद करता है।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer & Disclaimer -->
+    <footer class="site-footer">
+      <p class="footer-disclaimer">
+        Disclaimer – This Ear Care Herbal Product is a natural wellness supplement designed to support ear health. It is not intended to diagnose, treat, cure, or prevent any disease. Individual results may vary. Always consult a healthcare professional before use, especially if you have an existing medical condition.
+      </p>
+      <nav class="footer-links" aria-label="Legal Links">
+        <button type="button" class="footer-link-btn" data-policy="privacy">Privacy Policy</button>
+        <span>•</span>
+        <button type="button" class="footer-link-btn" data-policy="terms">Terms &amp; Conditions</button>
+        <span>•</span>
+        <button type="button" class="footer-link-btn" data-policy="shipping">Shipping Policy</button>
+        <span>•</span>
+        <button type="button" class="footer-link-btn" data-policy="cancellation">Cancellation Policy</button>
+        <span>•</span>
+        <button type="button" class="footer-link-btn" data-policy="disclaimer">Legal Disclaimer</button>
+      </nav>
+      <p class="footer-copy">© 2026 EarCare. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Policy Modal -->
+    <div id="policyModal" class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle" hidden>
+      <div class="policy-backdrop" id="policyBackdrop"></div>
+      <div class="policy-dialog">
+        <button type="button" class="policy-close" id="policyClose" aria-label="Close">✕</button>
+        <div class="policy-header">
+          <span class="policy-icon" id="policyIcon" aria-hidden="true">🔒</span>
+          <h3 class="policy-title" id="policyTitle">Privacy Policy</h3>
+        </div>
+        <div class="policy-badge" id="policyBadge">Last updated: August 2026</div>
+        <div class="policy-body" id="policyBody"></div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom CTA Bar -->
+    <div class="sticky-bottom-bar">
+      <div class="sticky-price">
+        <img src="images/product.jpeg" alt="EarCare" class="sticky-product-thumb" />
+        <strong>Cash on Delivery</strong>
+      </div>
+      <a href="#order-form" class="sticky-btn">🛒 Order Now</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const orderForm = document.getElementById("orderForm");
+      const nameInput = document.getElementById("name");
+      const phoneInput = document.getElementById("phone");
+      const formError = document.getElementById("formError");
+      const faqItems = document.querySelectorAll(".faq-item");
+
+      if (nameInput) {
+        nameInput.addEventListener("input", () => {
+          nameInput.value = nameInput.value.replace(/[^a-zA-Z\u0900-\u097F\s]/g, "");
+        });
+      }
+
+      if (phoneInput) {
+        phoneInput.addEventListener("input", () => {
+          phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 10);
+        });
+      }
+
+      function showError(message) {
+        if (!formError) return;
+        formError.textContent = message;
+        formError.classList.add("visible");
+      }
+
+      function clearError() {
+        if (!formError) return;
+        formError.textContent = "";
+        formError.classList.remove("visible");
+      }
+
+      if (orderForm) {
+        orderForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          clearError();
+
+          const fullName = nameInput ? nameInput.value.trim() : "";
+          const phone = phoneInput ? phoneInput.value.trim() : "";
+
+          if (fullName.length < 2) {
+            showError("कृपया अपना सही नाम दर्ज करें।");
+            return;
+          }
+
+          if (!/^[6-9]\d{9}$/.test(phone)) {
+            showError("कृपया सही 10-अंकों का मोबाइल नंबर दर्ज करें।");
+            return;
+          }
+
+          window.location.href = "thank-you.html";
+        });
+      }
+
+      // FAQ Accordion
+      faqItems.forEach((item) => {
+        const btn = item.querySelector(".faq-question");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const isOpen = item.classList.contains("open");
+          faqItems.forEach((el) => {
+            el.classList.remove("open");
+            const q = el.querySelector(".faq-question");
+            if (q) q.setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      // Policy Modals
+      const policyData = {
+        privacy: {
+          icon: "🔒",
+          title: "Privacy Policy",
+          badge: "",
+          html: `
+            <p>EarCare आपकी personal information की सुरक्षा को सर्वोच्च प्राथमिकता देता है। जब आप order करते हैं तो हम निम्नलिखित जानकारी एकत्र करते हैं:</p>
+            <ul class="policy-list">
+              <li>नाम, मोबाइल नंबर और delivery address</li>
+              <li>Payment details (encrypted और secure)</li>
+              <li>Order history और purchase records</li>
+            </ul>
+            <div class="policy-callout">
+              आपकी जानकारी किसी third-party को नहीं बेची जाती। इसका उपयोग केवल order processing और delivery के लिए किया जाता है।
+            </div>
+          `,
+        },
+        terms: {
+          icon: "📜",
+          title: "Terms & Conditions",
+          badge: "Please read carefully",
+          html: `
+            <p>EarCare का उपयोग करके आप इन terms से सहमत होते हैं:</p>
+            <ul class="policy-list">
+              <li>Product results व्यक्ति-दर-व्यक्ति अलग हो सकते हैं</li>
+              <li>यह product किसी बीमारी का इलाज नहीं है — wellness supplement है</li>
+              <li>18 वर्ष से कम आयु के व्यक्ति बिना guardian consent के order न करें</li>
+              <li>Fake/fraudulent orders के लिए legal action लिया जा सकता है</li>
+              <li>Product images केवल representation के लिए हैं</li>
+            </ul>
+            <div class="policy-callout">
+              EarCare किसी भी समय बिना prior notice के prices, offers या terms बदलने का अधिकार रखता है।
+            </div>
+          `,
+        },
+        shipping: {
+          icon: "🚚",
+          title: "Shipping Policy",
+          badge: "Free Delivery All India",
+          html: `
+            <p>हम पूरे India में FREE shipping प्रदान करते हैं। Delivery timeline:</p>
+            <ul class="policy-list">
+              <li>Metro cities (Delhi, Mumbai, Bengaluru): 3–5 business days</li>
+              <li>Tier-2 / Tier-3 cities: 5–7 business days</li>
+              <li>Remote / rural areas: 7–10 business days</li>
+            </ul>
+            <div class="policy-callout">
+              Order confirm होने के 24–48 घंटे के अंदर tracking number SMS/WhatsApp पर भेजा जाएगा।
+            </div>
+            <ul class="policy-list">
+              <li>Delivery attempt 3 बार की जाएगी — उसके बाद order वापस आ जाएगा</li>
+              <li>Incorrect address की जिम्मेदारी customer की होगी</li>
+            </ul>
+          `,
+        },
+        cancellation: {
+          icon: "🔄",
+          title: "Cancellation Policy",
+          badge: "7-Day Easy Return",
+          html: `
+            <p>आप order confirm होने के <strong>24 घंटे के अंदर</strong> cancellation request कर सकते हैं।</p>
+            <ul class="policy-list">
+              <li>Order dispatch होने के बाद cancellation संभव नहीं</li>
+              <li>Damaged या wrong product मिलने पर 7 दिन के अंदर complaint करें</li>
+              <li>Opened/used products return नहीं किए जाएंगे</li>
+              <li>Refund 5–7 business days में original payment method पर</li>
+            </ul>
+          `,
+        },
+        disclaimer: {
+          icon: "⚠️",
+          title: "Legal Disclaimer",
+          badge: "Important Notice",
+          html: `
+            <p>EarCare एक natural wellness supplement है। इस product के बारे में निम्नलिखित बातें ध्यान में रखें:</p>
+            <ul class="policy-list">
+              <li>यह product किसी भी बीमारी का diagnosis, treatment, cure या prevention नहीं करता</li>
+              <li>Results individual to individual अलग हो सकते हैं</li>
+              <li>यह product FSSAI guidelines के अनुसार एक food supplement है, drug नहीं</li>
+              <li>किसी भी medical condition में उपयोग से पहले doctor से परामर्श करें</li>
+              <li>Pregnant, nursing women या किसी chronic illness वाले व्यक्ति पहले physician से consult करें</li>
+            </ul>
+            <div class="policy-callout">
+              Website पर दिए गए statements को Food &amp; Drug Administration द्वारा evaluate नहीं किया गया है। यह product किसी disease को diagnose, treat, cure या prevent करने के लिए नहीं है।
+            </div>
+          `,
+        },
+      };
+
+      const policyModal = document.getElementById("policyModal");
+      const policyBackdrop = document.getElementById("policyBackdrop");
+      const policyClose = document.getElementById("policyClose");
+      const policyIcon = document.getElementById("policyIcon");
+      const policyTitle = document.getElementById("policyTitle");
+      const policyBadge = document.getElementById("policyBadge");
+      const policyBody = document.getElementById("policyBody");
+      const policyTriggers = document.querySelectorAll("[data-policy]");
+
+      function openPolicyModal(key) {
+        const data = policyData[key];
+        if (!data || !policyModal) return;
+        if (policyIcon) policyIcon.textContent = data.icon;
+        if (policyTitle) policyTitle.textContent = data.title;
+        if (policyBadge) {
+          if (data.badge) {
+            policyBadge.textContent = data.badge;
+            policyBadge.hidden = false;
+          } else {
+            policyBadge.textContent = "";
+            policyBadge.hidden = true;
+          }
+        }
+        if (policyBody) policyBody.innerHTML = data.html;
+        policyModal.hidden = false;
+      }
+
+      function closePolicyModal() {
+        if (!policyModal) return;
+        policyModal.hidden = true;
+      }
+
+      policyTriggers.forEach((btn) => {
+        btn.addEventListener("click", () => openPolicyModal(btn.dataset.policy));
+      });
+
+      if (policyClose) policyClose.addEventListener("click", closePolicyModal);
+      if (policyBackdrop) policyBackdrop.addEventListener("click", closePolicyModal);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && policyModal && !policyModal.hidden) {
+          closePolicyModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

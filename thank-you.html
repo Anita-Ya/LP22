@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You For Order — EarCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --color-primary: #3E2723;
+      --color-primary-soft: rgba(62, 39, 35, 0.82);
+      --color-primary-muted: rgba(62, 39, 35, 0.14);
+      --color-accent: #558B2F;
+      --color-accent-hover: #467326;
+      --color-bg: #F7F2E8;
+      --color-surface: #FCF9F2;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--color-primary);
+      color: var(--color-primary);
+      font-family: "Noto Sans Devanagari", "Poppins", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .ty-shell {
+      width: 100%;
+      max-width: 450px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--color-bg);
+      padding: 24px 16px 34px;
+      text-align: center;
+    }
+
+    .ty-pill-dark {
+      display: inline-block;
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+      border: 2px solid var(--color-accent);
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(62, 39, 35, 0.2);
+    }
+
+    .ty-card {
+      margin: 18px 0 22px;
+      background-color: var(--color-surface);
+      border: 1.5px solid var(--color-primary-muted);
+      border-radius: 18px;
+      padding: 22px 16px;
+      box-shadow: 0 6px 18px rgba(62, 39, 35, 0.08);
+    }
+
+    .ty-product-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--color-primary);
+    }
+
+    .ty-product-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--color-primary-soft);
+    }
+
+    .ty-visual-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ty-route-svg {
+      flex-shrink: 0;
+      width: 56px;
+      height: 112px;
+    }
+
+    .ty-product-img {
+      width: 195px;
+      max-width: 65%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--color-accent);
+      box-shadow: 0 8px 18px rgba(62, 39, 35, 0.16);
+    }
+
+    .ty-confirmed-badge {
+      display: inline-block;
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 11px 32px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(85, 139, 47, 0.25);
+    }
+
+    .ty-heading {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .ty-subheading {
+      margin: 0 0 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    .ty-intro {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: var(--color-primary-soft);
+    }
+
+    .ty-steps {
+      list-style: none;
+      margin: 20px 0 22px;
+      padding: 0;
+      text-align: left;
+      display: grid;
+      gap: 16px;
+    }
+
+    .ty-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--color-primary);
+    }
+
+    .ty-check {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      margin-top: 2px;
+      border-radius: 6px;
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ty-step-title {
+      color: var(--color-accent);
+      font-weight: 700;
+    }
+
+    .ty-closing {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--color-primary-soft);
+    }
+
+    .ty-closing strong {
+      color: var(--color-accent);
+    }
+
+    .ty-trust {
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .ty-back-btn {
+      display: block;
+      width: 100%;
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+      text-decoration: none;
+      border: 2px solid var(--color-accent);
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 17px;
+      font-weight: 700;
+      transition: background-color 0.2s ease;
+    }
+
+    .ty-back-btn:hover {
+      background-color: var(--color-accent);
+    }
+  </style>
+</head>
+<body>
+  <main class="ty-shell">
+    <div class="ty-pill-dark">Thank You For Order</div>
+
+    <section class="ty-card">
+      <h1 class="ty-product-title">EARCARE CAPSULE</h1>
+      <p class="ty-product-sub">
+        Supports Natural Ear Care, Promotes Clear Hearing &amp; Nerve Health – Naturally, Safely.
+      </p>
+
+      <div class="ty-visual-row">
+        <svg class="ty-route-svg" viewBox="0 0 60 120" fill="none" aria-hidden="true">
+          <!-- Location pin -->
+          <path d="M30 8C22.3 8 16 14.3 16 22C16 32.5 30 46 30 46C30 46 44 32.5 44 22C44 14.3 37.7 8 30 8Z" fill="#558B2F" />
+          <circle cx="30" cy="22" r="5" fill="#F7F2E8" />
+          <!-- Dotted path -->
+          <path d="M30 50C40 62 20 74 30 86" stroke="#3E2723" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" />
+          <!-- Delivery truck -->
+          <rect x="8" y="92" width="28" height="16" rx="2" fill="#558B2F" />
+          <path d="M36 96H45L50 101V108H36V96Z" fill="#3E2723" />
+          <circle cx="17" cy="110" r="4" fill="#3E2723" />
+          <circle cx="42" cy="110" r="4" fill="#3E2723" />
+        </svg>
+
+        <img
+          src="images/product.jpeg"
+          alt="EarCare Capsule"
+          class="ty-product-img"
+        />
+      </div>
+
+      <div class="ty-confirmed-badge">ORDER CONFIRMED</div>
+    </section>
+
+    <h2 class="ty-heading">आपका ऑर्डर सफलतापूर्वक प्लेस हो गया है!</h2>
+    <p class="ty-subheading">EarCare पर भरोसा जताने के लिए आपका दिल से धन्यवाद!</p>
+    <p class="ty-intro">
+      अब आपकी कानों की बेहतर सेहत की नई यात्रा शुरू हो चुकी है – और इसमें हर कदम पर हम आपके साथ हैं।
+    </p>
+
+    <div class="ty-pill-dark">अब आगे क्या होगा?</div>
+
+    <ul class="ty-steps">
+      <li>
+        <span class="ty-check" aria-hidden="true">✓</span>
+        <div>
+          <span class="ty-step-title">ऑर्डर अपडेट्स</span> – आपको SMS और कॉल/व्हाट्सएप के माध्यम से आपके ऑर्डर की पूरी जानकारी और ट्रैकिंग लिंक भेजा जाएगा। हर स्टेप की जानकारी आपको समय पर मिलती रहेगी।
+        </div>
+      </li>
+      <li>
+        <span class="ty-check" aria-hidden="true">✓</span>
+        <div>
+          <span class="ty-step-title">तेज़ डिलीवरी प्रोसेस</span> – आपका ऑर्डर 24 घंटों के भीतर डिस्पैच किया जाएगा और 3-7 कार्यदिवसों में सुरक्षित रूप से आपके घर पहुंचेगा।
+        </div>
+      </li>
+      <li>
+        <span class="ty-check" aria-hidden="true">✓</span>
+        <div>
+          <span class="ty-step-title">फ्री हेल्थ गाइड</span> – हम आपके साथ एक “EarCare &amp; Wellness Support Guide” और आयुर्वेद विशेषज्ञों के कुछ खास निर्देश भेज रहे हैं – ताकि आपको जल्दी और असरदार फायदा मिल सके।
+        </div>
+      </li>
+      <li>
+        <span class="ty-check" aria-hidden="true">✓</span>
+        <div>
+          <span class="ty-step-title">अलर्ट्स और ऑफर</span> – भविष्य में हेल्थ टिप्स, प्रोडक्ट अपडेट्स और एक्सक्लूसिव ऑफर्स पाने के लिए कृपया हमारे SMS और व्हाट्सएप नोटिफिकेशन्स चेक करते रहें।
+        </div>
+      </li>
+    </ul>
+
+    <p class="ty-closing">
+      अब परेशानी नहीं, सिर्फ़ सुकून। <strong>EarCare</strong> के साथ आपका जीवन फिर से सामान्य, स्वस्थ और संतुलित बनने की ओर बढ़ रहा है। हमें खुशी है कि आपने अपने स्वास्थ्य में बदलाव लाने के लिए हमें चुना।
+    </p>
+
+    <p class="ty-trust">आपका भरोसा – हमारी ज़िम्मेदारी।</p>
+
+    <a href="index.html" class="ty-back-btn">← होमपेज पर वापस जाएं</a>
+  </main>
+</body>
+</html>
